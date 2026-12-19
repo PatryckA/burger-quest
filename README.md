@@ -1,7 +1,7 @@
 # Pat's Burger Quest
 
-A single-page web app for ticking off and rating burger places around Newington, Sydney.
+A single-page web app for ticking off and rating 25 burger places around Newington, Sydney.
 
-Everything is in `index.html`. Each place is one row in the `P` list: name, suburb, latitude, longitude. Add new places at the end and never reorder or delete rows, because ticks are saved by position. The map spaces out nearby burgers automatically.
+Everything is in `index.html`. Each place is one row in the `P` list: id, name, suburb, latitude, longitude. Ticks and ratings are saved by id, only in the browser on the device you use, so never change or reuse an id. Use 106 or higher for new places.
 
-Ticks and ratings are saved only in the browser on the device you use.
+Map and positions: © OpenStreetMap contributors (ODbL). Map display: Leaflet, see `leaflet/LICENSE`.

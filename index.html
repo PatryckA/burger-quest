@@ -4,180 +4,66 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Burger Quest">
 <meta name="theme-color" content="#0b6b3a">
- <style> :root{--bg:#f4f8ec;--fg:#12301f;--card:#fff;--mut:#56705f;--acc:#0b6b3a;--line:#d3e0c3;--map:#e6f1d8;--gold:#f0b400; box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1f15;--fg:#f3efd9;--card:#17291d;--mut:#a9bfa9;--acc:#1f8a4d;--line:#28402f;--map:#14261a;--gold:#ffc83d}} :root[data-theme="dark"]{--bg:#0f1f15;--fg:#f3efd9;--card:#17291d;--mut:#a9bfa9;--acc:#1f8a4d;--line:#28402f;--map:#14261a;--gold:#ffc83d} html{scroll-padding-top:env(safe-area-inset-top,0px)} *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif;line-height:1.4} main{max-width:560px;margin:0 auto;padding:20px 16px 40px;position:relative;z-index:1} body{overflow-x:hidden} .bgart{position:fixed;left:50%;top:50%;width:min(135vw,950px);transform:translate(-50%,-50%) rotate(-8deg);opacity:.3;z-index:0;pointer-events:none} .credit{text-align:center;color:var(--mut);font-family:system-ui,sans-serif;font-size:13px;margin:26px 0 0} h1{font-family:Graduate,Rockwell,"Arial Black",Georgia,serif;font-weight:400;font-size:clamp(16px,5.2vw,28px);letter-spacing:.02em;white-space:nowrap;text-align:center;margin:0 0 12px;background:var(--acc);color:var(--gold);padding:14px 16px;border-radius:14px;border-bottom:5px solid var(--gold)} .sub{color:var(--mut);margin:0 0 14px;font-family:system-ui,sans-serif;font-size:14px} .prog{font-family:system-ui,sans-serif;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px} .map{background:var(--map);border:1px solid var(--line);border-radius:16px;width:100%;display:block} .map text{font-family:system-ui,sans-serif} .mk{cursor:pointer} .mapbox{position:relative} .map{touch-action:pan-y;user-select:none;-webkit-user-select:none} .map.z{touch-action:none;cursor:grab} .zb{position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;gap:6px} .zb button{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);font:600 22px system-ui,sans-serif;cursor:pointer;touch-action:manipulation} .zb button:disabled{opacity:.4} .rng{display:flex;gap:8px;margin-bottom:10px} .rng button{flex:1;min-height:44px;border:2px solid var(--acc);border-radius:12px;background:var(--card);color:var(--fg);font:600 14px system-ui,sans-serif;cursor:pointer} .rng button[aria-pressed="true"]{background:var(--acc);color:#fff} .card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;font-family:system-ui,sans-serif} .card.hl{outline:3px solid var(--acc)} .chk{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--acc);background:none;font-size:18px;color:#fff;cursor:pointer} .chk.on{background:var(--acc)} .nm{font-weight:700;font-size:16px} .ar{color:var(--mut);font-size:13px} .st button{background:none;border:0;font-size:26px;padding:0 2px;color:var(--line);cursor:pointer} .st button.f{color:var(--gold)} h2{font-size:20px;margin:22px 0 0} </style> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Graduate&display=swap" rel="stylesheet"> </head> <body> <svg class="bgart" viewBox="0 0 400 340" aria-hidden="true"> <path d="M40 150Q40 25 200 25Q360 25 360 150Z" fill="var(--gold)"/> <g fill="var(--bg)"><ellipse cx="140" cy="75" rx="9" ry="5" transform="rotate(-20 140 75)"/><ellipse cx="200" cy="55" rx="9" ry="5"/><ellipse cx="260" cy="80" rx="9" ry="5" transform="rotate(25 260 80)"/><ellipse cx="175" cy="105" rx="9" ry="5" transform="rotate(15 175 105)"/><ellipse cx="235" cy="115" rx="9" ry="5" transform="rotate(-15 235 115)"/><ellipse cx="110" cy="120" rx="9" ry="5" transform="rotate(30 110 120)"/><ellipse cx="295" cy="125" rx="9" ry="5" transform="rotate(-30 295 125)"/></g> <path d="M28 152Q50 185 80 158T140 158T200 158T260 158T320 158T372 152L372 172L28 172Z" fill="var(--acc)"/> <path d="M40 170H360L336 204L306 182L272 228L240 184L40 184Z" fill="var(--gold)"/> <rect x="32" y="190" width="336" height="48" rx="24" fill="var(--acc)"/> <path d="M40 246H360Q360 305 300 312H100Q40 305 40 246Z" fill="var(--gold)"/> </svg> <main> <h1>🍔 Pat’s Burger Quest</h1> <p class="sub">Bowl over every burger joint within 15 km of home. Tick each one off, then rate it out of five.</p> <div class="prog" id="prog"></div> <div class="rng" id="rng" role="group" aria-label="Distance from home"></div> <div class="mapbox"><svg class="map" id="map" viewBox="0 0 420 420" role="img" aria-label="Map of burger places around home"></svg><div class="zb"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zres" aria-label="Reset map">⟲</button></div></div> <p class="sub" style="margin:6px 0 0">Pinch, double-tap or use the buttons to zoom. Tap a burger to find it in the list.</p> <h2>Patty Roll Call</h2> <p class="sub" style="margin:2px 0 0">Closest to furthest from home</p> <div id="list"></div> <p class="credit">Created with love by Maddy &amp; Wendy</p> </main> <script> const HOME={lat:-33.838,lng:151.055}; const P=[ ["Twilight Fuel","Sydney Olympic Park",-33.8458628,151.0696945], ["Redstone & Projects Co","Newington",-33.8338815,151.0571395], ["Wild West Burger’s","Silverwater",-33.8310346,151.0488643], ["Firefly Burger","Granville",-33.8348692,151.0111518], ["Burgers With Bite","Sydney Olympic Park",-33.8453822,151.0712858], ["Flipp Burgers","Lidcombe",-33.8504996,151.0602894], ["Hot Clucker","Homebush",-33.8633754,151.0816056], ["Loaded Bros.","Parramatta",-33.8065506,151.0059675], ["Mister Gee","North Strathfield",-33.8634235,151.0884077], ["Burger Lust","Parramatta",-33.8226441,151.0047798], ["Smash & Spice","North Parramatta",-33.8081314,151.0178677], ["Tubros Burger","Eastwood",-33.792058,151.0805799], ["Jinny Burger (truck)","West Ryde",-33.8072758,151.0917622], ["Jinny Burger (truck)","Macquarie Park",-33.7766953,151.1297627], ["Jinny Burger (truck)","Meadowbank",-33.8193142,151.088837], ["Wallace Burger","Eastwood",-33.783769,151.093947], ["The Burg","Five Dock",-33.8660844,151.1300215], ["The Cheeseburger Factory","Burwood",-33.8693818,151.1069844], ["Get Stuff’d","Merrylands",-33.832562,150.9697824], ["Liberty Burgers","Merrylands",-33.8359287,150.9914173], ["The Burger Hustle","Guildford",-33.8551444,150.9906226],
-["Chubby Buns", "Lidcombe", -33.8505315, 151.0523612],
-["Burgers on Broadway", "Ermington", -33.8147274, 151.055718],
-["CheddaBoy", "Auburn", -33.8537492, 151.0319769],
-["T8ste Deez", "Homebush", -33.8611316, 151.0769298],
-["Feel Good Burgers", "Rhodes", -33.8241319, 151.0903292],
-["Burger Stop", "Parramatta", -33.8167138, 151.0174091],
-["Renegade Burgers", "Granville", -33.8292395, 151.0095672],
-["Smash N Flame Burger", "Meadowbank", -33.8115902, 151.0911917],
-["Chubby Buns", "Ryde", -33.8161643, 151.1037028],
-["Betty’s Burgers", "Parramatta", -33.8168649, 151.0048652],
-["Burgers on Broadway", "Strathfield", -33.8714303, 151.0948855],
-["Grill’d", "Parramatta", -33.8172273, 151.0031339],
-["L B Burgers", "Parramatta", -33.815435, 151.003382],
-["Smash Em Burgers", "Parramatta", -33.8120631, 151.0035584],
-["Grill’d", "Top Ryde", -33.8114587, 151.1063572],
-["Sixty Forty Burgers", "Greenacre", -33.8924976, 151.0609861],
-["Burgerville", "Merrylands", -33.8361348, 150.988609],
-["AJ Burgers", "Sefton", -33.8851487, 151.0135843],
-["Smash Burglars", "Sefton", -33.8851507, 151.0129087],
-["Dee’s Burgers & Pizza", "Birrong", -33.8908696, 151.0223877],
-["Burgers on Broadway", "Gladesville", -33.8302982, 151.1269827],
-["Krust Smash Burgers", "Yagoona", -33.8965696, 151.037073],
-["Burger Heist", "Chester Hill", -33.8831135, 151.0019819],
-["RB Burgers", "Yagoona", -33.9018528, 151.0370868],
-["The Bunsik Burger", "Epping", -33.7735552, 151.0811362],
-["Burger Cartel", "Greenacre", -33.9071841, 151.0568998],
-["The Burger Boys", "North Ryde", -33.7955482, 151.1224338],
-["Chubby Buns", "Croydon Park", -33.8949284, 151.1096325],
-["Burger Hit", "Yagoona", -33.9080489, 151.0278322],
-["Prime Burger Co", "Yagoona", -33.9063308, 151.0140305],
-["Burger Theory", "Ashfield", -33.8882087, 151.1242699],
-["Grill’d", "Drummoyne", -33.8574538, 151.1452064],
-["Four Bros Burgers", "Haberfield", -33.8835894, 151.1345395],
-["Grill’d", "Macquarie Centre", -33.7764999, 151.1197587],
-["Firefly Burger", "Bankstown", -33.9183909, 151.0350236],
-["Chubby Buns", "Greystanes", -33.8137906, 150.9602641],
-["Firefly Burger", "Belmore", -33.918656, 151.0894323],
-["Grill’d", "Baulkham Hills", -33.7597602, 150.9926601],
-["Chubby Buns", "Punchbowl", -33.9329673, 151.0410484],
-["High N’ Dry", "Leichhardt", -33.8859107, 151.15662],
-["Grill’d", "Lane Cove", -33.814492, 151.16859],
-["Grill’d", "Leichhardt", -33.8859063, 151.1574873],
-["3 Stax", "Leichhardt", -33.8869486, 151.1579339],
-["The Bunsik Burger", "Rozelle", -33.8638886, 151.1705181],
-["Bites Burger", "Rozelle", -33.86077, 151.1720004],
-["Flamin O’s Burgers", "Condell Park", -33.9323847, 151.0142031],
-["Bullies Burgers", "Smithfield", -33.8503729, 150.9353248],
-["BK Burgers", "Greystanes", -33.8140429, 150.9376532],
-["Jimmys Smash Burgers", "Pennant Hills", -33.7383304, 151.0715782],
-["Yalla Burgers", "Fairfield Heights", -33.8653828, 150.9384988],
-["Humble Buns", "Bexley North", -33.9379825, 151.1136548],
-["Ibby’s Burgers & Shakes", "Castle Hill", -33.7323223, 151.0063456],
-["Betty’s Burgers", "Castle Hill", -33.7323316, 151.0052578],
-["Betty’s Burgers", "Chatswood", -33.7968628, 151.1833935],
-["Chebbo’s Burgers", "Marrickville", -33.9119074, 151.1607623],
-["Chubby Buns", "Gordon", -33.7520047, 151.1491584],
-["Burger District", "Padstow", -33.9528771, 151.0325307],
-["Blazing Burgers", "Marrickville", -33.9141448, 151.1627523],
-["Big Boss Burgers", "Revesby", -33.9510492, 151.0131471],
-["Mary’s", "Newtown", -33.8960878, 151.1797845],
-["Joocy Smash", "Glebe", -33.8811262, 151.1886347],
-["Fat Belly Jack’s", "Newtown", -33.8933278, 151.1832889],
-["Cheeseville", "Crows Nest", -33.8272007, 151.1998311],
-["Grill’d", "Crows Nest", -33.8258976, 151.2009818],
-["Plan B Burgers & Booze", "Crows Nest", -33.8244953, 151.2010182],
-["Burger World", "Arncliffe", -33.9366363, 151.1423354],
-["Hello Harry", "Castle Hill", -33.7273724, 150.9864626],
-["Grill’d", "Barangaroo", -33.8649188, 151.201404],
-["Bexley Wraps & Burgers", "Bexley", -33.9501272, 151.1259562],
-["Betty’s Burgers", "Darling Harbour", -33.8752663, 151.2005489],
-["Chebbo’s Burgers", "Bexley", -33.9504126, 151.1258345],
-["Betty’s Burgers", "North Sydney", -33.8389431, 151.2087135],
-["Rock N Burgers", "Seven Hills", -33.7712767, 150.9233673],
-["Chubby Buns", "Arncliffe", -33.9436057, 151.1431096],
-["Ume Burger", "Darling Square", -33.8778097, 151.2022326],
-["Betty’s Burgers", "Market St, Sydney CBD", -33.8706284, 151.2057013],
-["Ribs & Burgers", "The Rocks", -33.85774, 151.209159],
-["Five Guys", "Sydney CBD", -33.869319, 151.2066761],
-["Burger Hounds", "Wahroonga", -33.718457, 151.1173108],
-["Betty’s Burgers", "Circular Quay", -33.8616556, 151.2098983],
-["Gojima", "World Square", -33.8771376, 151.2062539],
-["Huxtaburger", "Redfern", -33.8925343, 151.20015],
-["Bar Luca", "Sydney CBD", -33.863968, 151.211934],
-["Burger Co", "Hurstville", -33.9657194, 151.1050986],
-["Jinny Burger (truck, Wilga Park)", "Macquarie Park", -33.7802795, 151.1182395] ]; const KEY="burger-quest-v1"; let S={}; try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}} function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}} const km=p=>Math.hypot((p[3]-HOME.lng)*92.4,(p[2]-HOME.lat)*111); const items=P.map((p,i)=>({p,i,d:km(p)})).sort((a,b)=>a.d-b.d); const NS="http://www.w3.org/2000/svg",CX=210,CY=210; let R=15,Z=1,TX=0,TY=0; const ZMAX=16; function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e} function stars(n){return"★".repeat(n)} function drawRange(){
+ <link rel="stylesheet" href="leaflet/leaflet.css">
+<style> :root{--bg:#f4f8ec;--fg:#12301f;--card:#fff;--mut:#56705f;--acc:#0b6b3a;--line:#d3e0c3;--map:#e6f1d8;--gold:#f0b400; box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1f15;--fg:#f3efd9;--card:#17291d;--mut:#a9bfa9;--acc:#1f8a4d;--line:#28402f;--map:#14261a;--gold:#ffc83d}} :root[data-theme="dark"]{--bg:#0f1f15;--fg:#f3efd9;--card:#17291d;--mut:#a9bfa9;--acc:#1f8a4d;--line:#28402f;--map:#14261a;--gold:#ffc83d} html{scroll-padding-top:env(safe-area-inset-top,0px)} *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif;line-height:1.4} main{max-width:560px;margin:0 auto;padding:20px 16px 40px;position:relative;z-index:1} body{overflow-x:hidden} .bgart{position:fixed;left:50%;top:50%;width:min(135vw,950px);transform:translate(-50%,-50%) rotate(-8deg);opacity:.3;z-index:0;pointer-events:none} .credit{text-align:center;color:var(--mut);font-family:system-ui,sans-serif;font-size:13px;margin:26px 0 0} h1{font-family:Graduate,Rockwell,"Arial Black",Georgia,serif;font-weight:400;font-size:clamp(16px,5.2vw,28px);letter-spacing:.02em;white-space:nowrap;text-align:center;margin:0 0 12px;background:var(--acc);color:var(--gold);padding:14px 16px;border-radius:14px;border-bottom:5px solid var(--gold)} .sub{color:var(--mut);margin:0 0 14px;font-family:system-ui,sans-serif;font-size:14px} .prog{font-family:system-ui,sans-serif;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px} .map{height:min(400px,58vh);border:1px solid var(--line);border-radius:16px;overflow:hidden;z-index:0;font-family:system-ui,sans-serif} .mk{font-size:26px;line-height:30px;text-align:center;filter:drop-shadow(0 1px 1px #0006)} .mk .e{display:block} .mk.off .e{filter:grayscale(1);opacity:.75} .mk .s{display:block;width:70px;margin:-3px 0 0 -18px;font-size:11px;line-height:12px;color:#f0b400;-webkit-text-stroke:2.5px #12301f;paint-order:stroke fill} .leaflet-popup-content{font:14px/1.45 system-ui,sans-serif} .leaflet-popup-content b{font-size:16px} .pl{display:block;margin-top:8px;font:600 14px system-ui,sans-serif;color:#0b6b3a;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline} .gm{color:var(--acc);font-size:13px;display:inline-block;padding:4px 0} .rng{display:flex;gap:8px;margin-bottom:10px} .rng button{flex:1;min-height:44px;border:2px solid var(--acc);border-radius:12px;background:var(--card);color:var(--fg);font:600 14px system-ui,sans-serif;cursor:pointer} .rng button[aria-pressed="true"]{background:var(--acc);color:#fff} .card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;font-family:system-ui,sans-serif} .card.hl{outline:3px solid var(--acc)} .chk{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--acc);background:none;font-size:18px;color:#fff;cursor:pointer} .chk.on{background:var(--acc)} .nm{font-weight:700;font-size:16px} .ar{color:var(--mut);font-size:13px} .st button{background:none;border:0;font-size:26px;padding:0 2px;color:var(--line);cursor:pointer} .st button.f{color:var(--gold)} h2{font-size:20px;margin:22px 0 0} </style> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Graduate&display=swap" rel="stylesheet"> </head> <body> <svg class="bgart" viewBox="0 0 400 340" aria-hidden="true"> <path d="M40 150Q40 25 200 25Q360 25 360 150Z" fill="var(--gold)"/> <g fill="var(--bg)"><ellipse cx="140" cy="75" rx="9" ry="5" transform="rotate(-20 140 75)"/><ellipse cx="200" cy="55" rx="9" ry="5"/><ellipse cx="260" cy="80" rx="9" ry="5" transform="rotate(25 260 80)"/><ellipse cx="175" cy="105" rx="9" ry="5" transform="rotate(15 175 105)"/><ellipse cx="235" cy="115" rx="9" ry="5" transform="rotate(-15 235 115)"/><ellipse cx="110" cy="120" rx="9" ry="5" transform="rotate(30 110 120)"/><ellipse cx="295" cy="125" rx="9" ry="5" transform="rotate(-30 295 125)"/></g> <path d="M28 152Q50 185 80 158T140 158T200 158T260 158T320 158T372 152L372 172L28 172Z" fill="var(--acc)"/> <path d="M40 170H360L336 204L306 182L272 228L240 184L40 184Z" fill="var(--gold)"/> <rect x="32" y="190" width="336" height="48" rx="24" fill="var(--acc)"/> <path d="M40 246H360Q360 305 300 312H100Q40 305 40 246Z" fill="var(--gold)"/> </svg> <main> <h1>🍔 Pat’s Burger Quest</h1> <p class="sub">Bowl over the top 25 burger joints within 15 km of home. Tick each one off, then rate it out of five.</p> <div class="prog" id="prog"></div> <div class="rng" id="rng" role="group" aria-label="Distance from home"></div> <div class="map" id="map" role="region" aria-label="Map of burger places around home"></div> <p class="sub" style="margin:6px 0 0">Tap a burger for its name, rating and directions.</p> <h2>Patty Roll Call</h2> <p class="sub" style="margin:2px 0 0">Closest to furthest from home</p> <div id="list"></div> <p class="credit">Created with love by Maddy &amp; Wendy</p> </main> <script src="leaflet/leaflet.js"></script>
+<script> const HOME={lat:-33.838,lng:151.055}; // id, name, suburb, latitude, longitude. Ticks are saved by id, so never reuse or change an id.
+const P=[
+[0, "Twilight Fuel", "Sydney Olympic Park", -33.845912, 151.069769],
+[3, "Firefly Burger", "Granville", -33.835084, 151.011142],
+[9, "Burger Lust", "Parramatta", -33.822474, 151.004763],
+[13, "Jinny Burger (truck)", "Macquarie Park", -33.777074, 151.129988],
+[14, "Jinny Burger (truck)", "Meadowbank", -33.819704, 151.089057],
+[16, "The Burg", "Five Dock", -33.866095, 151.130132],
+[17, "The Cheeseburger Factory", "Burwood", -33.869127, 151.107013],
+[18, "Get Stuff’d", "Merrylands", -33.83261, 150.969728],
+[19, "Liberty Burgers", "Merrylands", -33.835956, 150.991515],
+[24, "T8ste Deez", "Homebush", -33.860879, 151.076813],
+[25, "Feel Good Burgers", "Rhodes", -33.82406, 151.09035],
+[27, "Renegade Burgers", "Granville", -33.829461, 151.009474],
+[28, "Smash N Flame Burger", "Meadowbank", -33.811154, 151.091318],
+[30, "Betty’s Burgers", "Parramatta", -33.816822, 151.004903],
+[43, "Burger Heist", "Chester Hill", -33.883147, 151.00199],
+[45, "The Bunsik Burger", "Epping", -33.773534, 151.081141],
+[50, "Prime Burger Co", "Yagoona", -33.906266, 151.013193],
+[64, "The Bunsik Burger", "Rozelle", -33.863968, 151.170462],
+[70, "Yalla Burgers", "Fairfield Heights", -33.865421, 150.938481],
+[72, "Ibby’s Burgers & Shakes", "Castle Hill", -33.732414, 151.005905],
+[79, "Big Boss Burgers", "Revesby", -33.9511, 151.013662],
+[81, "Joocy Smash", "Glebe", -33.881116, 151.188598],
+[87, "Hello Harry", "Castle Hill", -33.727171, 150.987083],
+[91, "Chebbo’s Burgers", "Bexley", -33.950467, 151.125497],
+[94, "Chubby Buns", "Arncliffe", -33.943545, 151.142985]
+];
+const KEY="burger-quest-v1"; let S={}; try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}} function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}} const km=p=>Math.hypot((p[4]-HOME.lng)*92.4,(p[3]-HOME.lat)*111); const items=P.map(p=>({p,i:p[0],d:km(p)})).sort((a,b)=>a.d-b.d);
+let R=15;
+function stars(n){return"★".repeat(n)} function drawRange(){
   const g=document.getElementById("rng");g.innerHTML="";
   [5,10,15].forEach(r=>{const b=document.createElement("button");
     b.textContent=r+" km ("+items.filter(x=>x.d<=r).length+")";
-    b.setAttribute("aria-pressed",r===R);b.onclick=()=>{R=r;Z=1;TX=TY=0;render()};g.appendChild(b)});
+    b.setAttribute("aria-pressed",r===R);b.onclick=()=>{R=r;map.closePopup();render();fit()};g.appendChild(b)});
 }
-function layout(sc,gap){
-  // nudge nearby burgers apart so each one can be seen and tapped
-  const q=items.filter(x=>x.d<=R).map(({p,i})=>({i,x:CX+(p[3]-HOME.lng)*92.4*sc,y:CY-(p[2]-HOME.lat)*111*sc}));
-  q.push({i:-1,x:CX,y:CY});
-  for(let k=0,moved=true;k<150&&moved;k++){moved=false;for(let a=0;a<q.length;a++)for(let b=a+1;b<q.length;b++){
-    const A=q[a],B=q[b];let dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy);const min=B.i<0?gap*1.35:gap;
-    if(d>=min-.05)continue;moved=true;if(d<.01){dx=1;dy=0;d=1}
-    const m=(min-d)/2,ux=dx/d*m,uy=dy/d*m;
-    if(B.i<0){A.x-=2*ux;A.y-=2*uy}else{A.x-=ux;A.y-=uy;B.x+=ux;B.y+=uy}
-  }}
-  if(Z===1)q.forEach(o=>{if(o.i>=0){o.x=Math.max(10,Math.min(410,o.x));o.y=Math.max(12,Math.min(408,o.y))}});
-  return q.filter(o=>o.i>=0);
+const gmaps=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p[1]+", "+p[2]+" NSW");
+const map=L.map("map",{scrollWheelZoom:false,zoomSnap:.25});
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,referrerPolicy:"strict-origin-when-cross-origin",
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+L.marker(HOME,{icon:L.divIcon({className:"mk",html:"🏠",iconSize:[34,34]}),interactive:false,zIndexOffset:-500}).addTo(map);
+const ring=L.circle(HOME,{radius:15000,color:"#0b6b3a",weight:2,dashArray:"6 6",fill:false,interactive:false}).addTo(map),marks={};
+function popup(p){
+  const s=S[p[0]]||{},d=document.createElement("div"),n=document.createElement("b"),t=document.createElement("div"),
+    b=document.createElement("button"),a=document.createElement("a");
+  n.textContent=p[1];t.textContent=p[2]+" · "+km(p).toFixed(1)+" km"+(s.v?" · visited"+(s.r?" "+stars(s.r):""):"");
+  b.className=a.className="pl";b.textContent="Tick off or rate";b.onclick=()=>focusCard(p[0]);
+  a.textContent="Open in Google Maps";a.href=gmaps(p);a.target="_blank";a.rel="noopener";
+  d.append(n,t,b,a);return d;
 }
-let world;
-function place(){
-  const lim=210*(Z-1);TX=Math.max(-lim,Math.min(lim,TX));TY=Math.max(-lim,Math.min(lim,TY));
-  world.setAttribute("transform","translate("+TX+" "+TY+")");
-}
+function fit(){map.fitBounds(L.latLng(HOME).toBounds(R*2000),{padding:[4,4]})}
 function drawMap(){
-  const m=document.getElementById("map"),sc=196/R*Z,eff=R/Z,fs=Math.max(16,Math.min(26,28-eff*.8));
-  m.innerHTML="";m.classList.toggle("z",Z>1);world=el("g",{});m.appendChild(world);
-  document.getElementById("zin").disabled=Z>=ZMAX;
-  document.getElementById("zout").disabled=document.getElementById("zres").disabled=Z<=1;
-  [1,2,5,10,15].filter(r=>r<=R&&(r>=5||eff<=r*2)).forEach(r=>{
-    world.appendChild(el("circle",{cx:CX,cy:CY,r:r*sc,fill:"none",stroke:"var(--line)","stroke-width":1.5,"stroke-dasharray":"4 4"}));
-    world.appendChild(el("text",{x:CX,y:CY+r*sc-4,"font-size":11,"text-anchor":"middle",fill:"var(--mut)"},r+" km"))});
-  world.appendChild(el("text",{x:CX,y:CY+8,"font-size":24,"text-anchor":"middle"},"🏠"));
-  const L=layout(sc,fs*1.12),boxes=L.map(o=>[o.x-fs/2,o.y-fs/2,o.x+fs/2,o.y+fs/2]);
-  boxes.push([CX-14,CY-14,CX+14,CY+12]);
-  L.forEach(({i,x,y})=>{
-    const s=S[i]||{},g=el("g",{class:"mk"}),rated=s.v&&s.r;
-    g.appendChild(el("title",{},P[i][0]+", "+P[i][1]));
-    g.appendChild(el("text",{x,y:y+fs*.35,"font-size":fs,"text-anchor":"middle",opacity:s.v?1:.45,style:s.v?"":"filter:grayscale(1)"},"🍔"));
-    if(rated)g.appendChild(el("text",{x,y:y+fs*.35+9,"font-size":eff<=5?11:8,"text-anchor":"middle",fill:"var(--gold)",stroke:"var(--fg)","stroke-width":2,"paint-order":"stroke","font-weight":700},stars(s.r)));
-    if(eff<=4){ // names, only where they fit
-      const t=P[i][0],w=t.length*5.6/2+2,y1=y+fs/2+(rated?8:0),bx=[x-w,y1,x+w,y1+12];
-      if(!boxes.some(k=>k[0]<bx[2]&&k[2]>bx[0]&&k[1]<bx[3]&&k[3]>bx[1])){
-        boxes.push(bx);
-        g.appendChild(el("text",{x,y:y1+10,"font-size":10,"text-anchor":"middle",fill:"var(--fg)",stroke:"var(--map)","stroke-width":3,"paint-order":"stroke"},t));
-      }
-    }
-    g.addEventListener("click",()=>{if(!dragged)focusCard(i)});
-    world.appendChild(g);
+  ring.setRadius(R*1000);
+  items.forEach(({p,i,d})=>{
+    const s=S[i]||{},m=marks[i]||(marks[i]=L.marker([p[3],p[4]],{title:p[1],alt:p[1]+", "+p[2]}).bindPopup(()=>popup(p)));
+    m.setIcon(L.divIcon({className:"mk"+(s.v?"":" off"),html:'<span class="e">🍔</span>'+(s.v&&s.r?'<span class="s">'+stars(s.r)+"</span>":""),iconSize:[34,34],popupAnchor:[0,-14]}));
+    d<=R?m.addTo(map):m.remove();
   });
-  place();
 }
-function zoomTo(z,x,y){
-  z=Math.max(1,Math.min(ZMAX,z));if(z<1.02)z=1;const k=z/Z;
-  TX=x-CX-(x-CX-TX)*k;TY=y-CY-(y-CY-TY)*k;Z=z;drawMap();
-}
-let dragged=false;
-(function(){
-  const m=document.getElementById("map"),pts=new Map();let start=null,tap=null,raf=0,next=null;
-  const at=e=>{const r=m.getBoundingClientRect(),k=420/r.width;return{x:(e.clientX-r.left)*k,y:(e.clientY-r.top)*k}};
-  const grip=()=>{const a=[...pts.values()];if(a.length<2)return a[0]?{x:a[0].x,y:a[0].y,d:0}:null;
-    return{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}};
-  const later=f=>{next=f;if(!raf)raf=requestAnimationFrame(()=>{raf=0;next()})};
-  m.addEventListener("pointerdown",e=>{if(!pts.size)dragged=false;pts.set(e.pointerId,at(e));if(pts.size>1)dragged=true;start={...grip(),z:Z,tx:TX,ty:TY}});
-  addEventListener("pointermove",e=>{
-    if(!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,at(e));const g=grip();
-    if(pts.size>1&&start.d>0&&g.d>0){
-      const z=Math.max(1,Math.min(ZMAX,start.z*g.d/start.d)),k=z/start.z;
-      const tx=g.x-CX-(start.x-CX-start.tx)*k,ty=g.y-CY-(start.y-CY-start.ty)*k;
-      later(()=>{Z=z;TX=tx;TY=ty;drawMap()});
-    }else if(pts.size===1&&(dragged||Math.hypot(g.x-start.x,g.y-start.y)>7)){
-      dragged=true;if(Z>1){TX=start.tx+g.x-start.x;TY=start.ty+g.y-start.y;place()}
-    }
-  });
-  const up=e=>{
-    if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);pts.delete(e.pointerId);
-    if(raf){cancelAnimationFrame(raf);raf=0;next()}
-    start=pts.size?{...grip(),z:Z,tx:TX,ty:TY}:null;
-    if(pts.size||dragged||e.type==="pointercancel"||e.target.closest(".mk")){if(!pts.size)tap=null;return}
-    if(tap&&e.timeStamp-tap.t<350&&Math.hypot(p.x-tap.x,p.y-tap.y)<30){zoomTo(Z*2,p.x,p.y);tap=null}
-    else tap={x:p.x,y:p.y,t:e.timeStamp};
-  };
-  addEventListener("pointerup",up);addEventListener("pointercancel",up);
-  // keep the browser from scrolling or zooming the page during a map gesture
-  m.addEventListener("touchmove",e=>{if((e.touches.length>1||Z>1)&&e.cancelable)e.preventDefault()},{passive:false});
-  m.addEventListener("gesturestart",e=>e.preventDefault());
-  m.addEventListener("wheel",e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const p=at(e);zoomTo(Z*Math.exp(-e.deltaY*.01),p.x,p.y)},{passive:false});
-  document.getElementById("zin").onclick=()=>zoomTo(Z*1.7,CX,CY);
-  document.getElementById("zout").onclick=()=>zoomTo(Z/1.7,CX,CY);
-  document.getElementById("zres").onclick=()=>zoomTo(1,CX,CY);
-})();
-function focusCard(i){ document.querySelectorAll(".card").forEach(c=>c.classList.remove("hl")); const c=document.getElementById("c"+i);c.classList.add("hl"); c.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>c.classList.remove("hl"),1800); } function drawList(){ const L=document.getElementById("list");L.innerHTML=""; items.filter(x=>x.d<=R).forEach(({p,i,d})=>{ const s=S[i]||{},c=document.createElement("div");c.className="card";c.id="c"+i; const b=document.createElement("button");b.className="chk"+(s.v?" on":"");b.textContent=s.v?"✓":""; b.setAttribute("aria-label","Mark "+p[0]+" as visited"); b.onclick=()=>{S[i]={v:!s.v,r:s.v?0:(s.r||0)};if(S[i].v===false)S[i].r=0;save();render()}; const info=document.createElement("div");info.style.flex="1"; info.innerHTML='<div class="nm"></div><div class="ar"></div>'; info.children[0].textContent=p[0]; info.children[1].textContent=p[1]+" · "+d.toFixed(1)+" km"; const st=document.createElement("div");st.className="st"; for(let n=1;n<=5;n++){ const q=document.createElement("button");q.textContent="★";if(s.r>=n)q.className="f"; q.setAttribute("aria-label",n+" star"+(n>1?"s":"")); q.onclick=()=>{S[i]={v:true,r:(s.r===n?0:n)};save();render()}; st.appendChild(q); } info.appendChild(st); c.appendChild(b);c.appendChild(info);L.appendChild(c); }); } function prog(){ const v=P.map((_,i)=>S[i]||{}).filter(s=>s.v),r=v.filter(s=>s.r); const avg=r.length?" · batting average "+(r.reduce((a,s)=>a+s.r,0)/r.length).toFixed(1)+" ★":""; document.getElementById("prog").textContent=v.length+" of "+P.length+" burgers down"+avg; } function render(){drawRange();drawMap();drawList();prog()} render(); </script> </body> </html>
+function focusCard(i){ document.querySelectorAll(".card").forEach(c=>c.classList.remove("hl")); const c=document.getElementById("c"+i);c.classList.add("hl"); c.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>c.classList.remove("hl"),1800); } function drawList(){ const L=document.getElementById("list");L.innerHTML=""; items.filter(x=>x.d<=R).forEach(({p,i,d})=>{ const s=S[i]||{},c=document.createElement("div");c.className="card";c.id="c"+i; const b=document.createElement("button");b.className="chk"+(s.v?" on":"");b.textContent=s.v?"✓":""; b.setAttribute("aria-label","Mark "+p[1]+" as visited"); b.onclick=()=>{S[i]={v:!s.v,r:s.v?0:(s.r||0)};if(S[i].v===false)S[i].r=0;save();render()}; const info=document.createElement("div");info.style.flex="1"; info.innerHTML='<div class="nm"></div><div class="ar"></div>'; info.children[0].textContent=p[1]; info.children[1].textContent=p[2]+" · "+d.toFixed(1)+" km"; const st=document.createElement("div");st.className="st"; for(let n=1;n<=5;n++){ const q=document.createElement("button");q.textContent="★";if(s.r>=n)q.className="f"; q.setAttribute("aria-label",n+" star"+(n>1?"s":"")); q.onclick=()=>{S[i]={v:true,r:(s.r===n?0:n)};save();render()}; st.appendChild(q); } info.appendChild(st);
+    const ga=document.createElement("a");ga.className="gm";ga.textContent="Open in Google Maps";ga.href=gmaps(p);ga.target="_blank";ga.rel="noopener";info.appendChild(ga); c.appendChild(b);c.appendChild(info);L.appendChild(c); }); } function prog(){ const v=P.map(p=>S[p[0]]||{}).filter(s=>s.v),r=v.filter(s=>s.r); const avg=r.length?" · batting average "+(r.reduce((a,s)=>a+s.r,0)/r.length).toFixed(1)+" ★":""; document.getElementById("prog").textContent=v.length+" of "+P.length+" burgers down"+avg; } function render(){drawRange();drawMap();drawList();prog()} fit();render(); </script> </body> </html>
