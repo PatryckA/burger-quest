@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#0b6b3a"/>
+<path d="M112 236C112 150 176 108 256 108S400 150 400 236Q400 246 390 246H122Q112 246 112 236Z" fill="#f0b400"/>
+<g fill="#fff6d6"><ellipse cx="200" cy="164" rx="11" ry="7" transform="rotate(-25 200 164)"/><ellipse cx="256" cy="142" rx="11" ry="7"/><ellipse cx="312" cy="164" rx="11" ry="7" transform="rotate(25 312 164)"/><ellipse cx="228" cy="196" rx="11" ry="7" transform="rotate(15 228 196)"/><ellipse cx="286" cy="200" rx="11" ry="7" transform="rotate(-15 286 200)"/><ellipse cx="160" cy="206" rx="11" ry="7" transform="rotate(-35 160 206)"/><ellipse cx="350" cy="206" rx="11" ry="7" transform="rotate(35 350 206)"/></g>
+<rect x="110" y="292" width="292" height="50" rx="25" fill="#5a2d14"/>
+<path d="M118 280H394L350 322L316 284L262 336L214 284H118Z" fill="#ffd95a"/>
+<path d="M100 262Q100 252 112 252H400Q412 252 412 262Q412 284 388 284Q370 284 360 274Q346 290 326 290T291 274Q276 290 256 290T221 274Q206 290 186 290T152 274Q142 284 124 284Q100 284 100 262Z" fill="#8fd14f"/>
+<path d="M112 354H400V366Q400 404 356 404H156Q112 404 112 366Z" fill="#f0b400"/>
+</svg>
